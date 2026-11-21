@@ -11,7 +11,7 @@ import { redact } from '../src/audit.js';
 
 async function start(over = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'plk-'));
-  const cfg = { ...loadConfig({}), dataDir: dir, licenseSecret: 's3', adminToken: 'adm', ...over };
+  const cfg = { ...loadConfig({}), dataDir: dir, licenseSecret: 's3', adminToken: 'adm', licenseDb: join(dir, 'licenses.sqlite'), ...over };
   const app = buildApp(cfg);
   await new Promise((r) => app.server.listen(0, r));
   const base = `http://127.0.0.1:${app.server.address().port}`;

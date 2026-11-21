@@ -5,11 +5,12 @@
   "type": "module",
   "private": true,
   "license": "MIT",
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=22.5" },
   "scripts": {
     "start": "node src/server.js",
     "test": "node --test test/*.test.js",
     "approvals": "node src/cli.js",
-    "deliveries": "node src/cli.js deliveries"
+    "deliveries": "node src/cli.js deliveries",
+    "migrate-json": "node src/cli.js migrate-json"
   }
 }

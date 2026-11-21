@@ -13,7 +13,11 @@ export function loadConfig(env = process.env) {
       [env.STRIPE_PRICE_PRO || env.STRIPE_PRICE_ID_PRO, 'pro'],
       [env.STRIPE_PRICE_TEAM, 'team'],
     ].filter(([id]) => id)),
-    licenseDb: env.LICENSE_DB || '',
+    // License store: Postgres if LICENSE_DATABASE_URL is set, else SQLite at LICENSE_DB (default ./data/licenses.sqlite).
+    licenseDatabaseUrl: env.LICENSE_DATABASE_URL || '',
+    licenseDatabaseSsl: env.LICENSE_DATABASE_SSL || '',
+    licenseDbPoolMax: env.LICENSE_DB_POOL_MAX || '',
+    licenseDb: env.LICENSE_DB || (env.LICENSE_DATABASE_URL ? '' : './data/licenses.sqlite'),
     livePaymentsApproved: env.LIVE_PAYMENTS_APPROVED === 'yes',
     baseUrl: env.PUBLIC_BASE_URL || 'http://localhost:3000',
     rateMax: Number(env.RATE_LIMIT_MAX || 60),

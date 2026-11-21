@@ -18,7 +18,8 @@ export function buildApp(cfg = loadConfig()) {
   const store = makeStore(cfg.dataDir);
   const limit = makeLimiter(cfg.rateMax, cfg.rateWindowMs);
   const lw = makeLicenseWebhook(cfg, audit);
-  const proLicensed = (key) => verifyKey(store, cfg.licenseSecret, key) || ['pro', 'team'].includes(lw.validate(key).tier);
+  // Old HMAC keys first, then webhook-issued keys (async; denies if the license store is not configured).
+  const proLicensed = async (key) => verifyKey(store, cfg.licenseSecret, key) || ['pro', 'team'].includes((await lw.validate(key)).tier);
   // Raw bytes (NOT parsed): Stripe signs the exact body.
   const readRaw = (req, max = 1_000_000) => new Promise((resolve, reject) => {
     const chunks = []; let n = 0;
@@ -61,7 +62,7 @@ export function buildApp(cfg = loadConfig()) {
       if (req.method === 'GET' && m) {
         const l = lessons.find((x) => x.id === m[1]);
         if (!l) return send(res, 404, { error: 'not found' });
-        if (l.tier === 'pro' && !proLicensed(bearer(req))) {
+        if (l.tier === 'pro' && !(await proLicensed(bearer(req)))) {
           audit('lesson.denied', { id: l.id, ip });
           return send(res, 402, { error: 'Pro license key required', upgrade: '/' });
         }
@@ -83,7 +84,7 @@ export function buildApp(cfg = loadConfig()) {
       if (req.method === 'POST' && url.pathname === '/api/stripe/webhook') {
         let raw;
         try { raw = await readRaw(req); } catch { return send(res, 413, { error: 'too large' }); }
-        const out = lw.handle(raw, req.headers['stripe-signature']);
+        const out = await lw.handle(raw, req.headers['stripe-signature']);
         return send(res, out.status, out.body);
       }
       if (req.method === 'POST' && url.pathname === '/api/admin/keys') {

@@ -5,7 +5,7 @@ A polymath-style curriculum and agentic knowledge system for Git, coding skills,
 ```
 cp .env.example .env   # fill in placeholders; never commit .env
 set -a; . ./.env; set +a
-npm start              # zero dependencies, Node >= 20
+npm start              # zero dependencies, Node >= 22.5 (node:sqlite); Postgres via optional `pg`
 npm test
 ```
 Routes: `/` pricing + waitlist, `/api/lessons`, `/api/lessons/:id` (Pro needs `Authorization: Bearer <license key>`), `/api/waitlist`, `/api/checkout` (stub), `/api/admin/keys`.
