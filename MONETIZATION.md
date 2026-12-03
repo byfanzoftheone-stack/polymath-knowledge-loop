@@ -1,5 +1,16 @@
 # Monetization Plan
 
+<!-- pricing:begin (generated from the-one-foundation/os/pricing.json; do not edit here) -->
+## Pricing (authoritative)
+
+Plan approved by the owner by delegation on 2026-12-03 and revisable. Any older price table below this block is superseded. Amounts live in Stripe: create each Stripe price to match this block exactly.
+
+**Not sold.** This build is an internal or supporting layer and is free. The owner can change this in `os/pricing.json`.
+
+Rules: free first; the owner never pays more than the price covers; raise prices only when the owner decides, after real demand. Fee assumption 2.9% + $0.3 per charge (confirm with Stripe). Rates dated 2026-11-03.
+<!-- pricing:end -->
+
+
 ## What the product is
 Polymath Knowledge Loop: a curriculum and learning loop (write, break, explain, teach back) for Git, coding skills, terminal relay and agentic workflows. Free starter lessons; Pro lessons gated by a license key (`src/licenses.js`).
 
